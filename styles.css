@@ -462,7 +462,7 @@ section:has(+ .extra) { padding-bottom: 16px; }
 .offerbar > div + div { box-shadow: inset 1px 0 0 var(--hair); }
 .tex::after { opacity: calc(var(--noise) * 1.5); }
 
-.pagehead { padding-top: 92px; padding-bottom: clamp(36px, 5vw, 60px); }
+.pagehead { padding-top: var(--under-bar); padding-bottom: clamp(36px, 5vw, 60px); }
 .pagebox { display: grid; align-content: end; gap: 14px; min-height: clamp(260px, 30vw, 380px); padding: clamp(22px, 3.4vw, 48px); border-radius: 8px;
   background-color: var(--strip); background-image: radial-gradient(54% 80% at 90% 0%, var(--glow), transparent 68%); }
 .pagebox h1 { font-size: clamp(54px, 10vw, 132px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
@@ -812,7 +812,7 @@ h2 { font-size: clamp(26px, 2.9vw, 38px); }
   .top .btn { padding: 0 14px; }
   .top .brand { font-size: 15px; gap: 8px; }
   .lang button { min-width: 36px; }
-  .hero, .pagehead { padding-top: 84px; }
+  .hero { padding-top: 84px; }
   .ready, .jobs, .audtabs { grid-template-columns: minmax(0, 1fr); }
   .audtab, .grouptab { min-height: 92px; }
   .devnote { display: block; }
@@ -1346,11 +1346,10 @@ footer .wrap { display: block; }
 /* A part the team switched off stays off, whatever display its own rule sets. */
 [data-bag][hidden], [data-k][hidden], [data-kt][hidden] { display: none !important; }
 /* The announcement sits under the fixed menu and scrolls away with the page. */
-.umum { padding-top: 92px; }
+.umum { padding-top: var(--under-bar); }
 .umum p { margin-block: 0; padding: 12px 20px; border-radius: 8px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); font-size: 15px; font-weight: 500; text-align: center; text-wrap: balance; }
 .umum .link { margin-inline-start: 8px; text-decoration: underline; text-underline-offset: 4px; }
 .umum:not([hidden]) ~ main > :is(.hero, .pagehead) { padding-top: 16px; }
-@media (max-width: 760px) { .umum { padding-top: 84px; } }
 
 /* ---------- Round 13 (22 Dec 2026): the Terminal Industries look, ABHITEK yellow ----------
    Thomas: follow terminal-industries.com for the menu and the button shapes; headings in Plus Jakarta Sans; a loader;
@@ -1363,8 +1362,12 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; }
 
 /* Header: one floating bar on the grid of the page, square-ish corners, dark glass in both themes. The glass sits on a
    pseudo-element: a backdrop-filter on the bar itself would trap the phone drawer (position: fixed) inside it. */
-.top { inset: clamp(14px, 3.2vh, 46px) 0 auto; }
-.top .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; min-height: 74px; padding: 14px 20px; border-radius: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: #F2F1EE; }
+/* The bar floats over the page while it scrolls. At the top of a page it stands clear of the first box (owner, 23 Dec
+   2026): the place of that box is worked out from the bar itself, so the two cannot drift apart again. */
+:root { --bar-top: clamp(14px, 3.2vh, 46px); --bar-h: 74px; --under-bar: calc(var(--bar-top) + var(--bar-h) + clamp(12px, 1.4vw, 20px)); }
+@media (max-width: 860px) { :root { --bar-h: 66px; } }
+.top { inset: var(--bar-top) 0 auto; }
+.top .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; min-height: var(--bar-h); padding: 14px 20px; border-radius: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: #F2F1EE; }
 .top .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(34 34 38 / 0.6); -webkit-backdrop-filter: blur(30px) saturate(140%); backdrop-filter: blur(30px) saturate(140%); }
 [data-theme='light'] .top .bar::before { background: rgb(18 18 20 / 0.62); }
 .brand { font-weight: 700; letter-spacing: 0.02em; }
@@ -1420,7 +1423,7 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; }
 @media (max-width: 860px) {
   .nav { display: none; }
   .menu { display: block; }
-  .top .bar { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; min-height: 64px; padding: 10px 10px 10px 16px; }
+  .top .bar { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; min-height: var(--bar-h); padding: 10px 10px 10px 16px; }
   .acts { grid-column: 3; }
 }
 @media (max-width: 640px) { .acts .btn { display: none; } }
