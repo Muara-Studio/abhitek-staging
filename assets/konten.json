@@ -1,4 +1,4 @@
-{"hash":"e99f2afe1952",
+{"hash":"a4b53f7a7f13",
 "pages":[
  {
   "id": "situs",
@@ -776,7 +776,8 @@
      "harga/chip.teks-6",
      "harga/chip.teks-7",
      "harga/chip.teks-8",
-     "harga/chip.teks-9"
+     "harga/chip.teks-9",
+     "harga/chip.teks-10"
     ]
    },
    {
@@ -2075,6 +2076,7 @@
 "harga/chip.teks-7":{"type":"teks","text":{"en":"Epoxy glue and fitting","id":"Lem epoxy dan pemasangan","ko":"에폭시 접착제와 부착 작업","ja":"エポキシ接着剤と取り付け作業","ar":"لاصق إيبوكسي مع التركيب"}},
 "harga/chip.teks-8":{"type":"teks","text":{"en":"Each tool registered on its chip","id":"Registrasi alat ke chip","ko":"장비를 칩에 등록","ja":"用具のチップへの登録","ar":"تسجيل كل أداة على شريحتها"}},
 "harga/chip.teks-9":{"type":"teks","text":{"en":"Premium Organisation for 6 months","id":"Premium Organisasi 6 bulan","ko":"조직 프리미엄 6개월","ja":"組織向けプレミアム 6か月","ar":"باقة المؤسسة المميزة لمدة 6 أشهر"}},
+"harga/chip.teks-10":{"type":"teks","text":{"en":"For up to 300 active items.","id":"Untuk sampai 300 barang aktif.","ko":"활성 장비 300개까지.","ja":"有効な品目300点まで。","ar":"حتى 300 عنصر نشط."}},
 "harga/kuota.judul-1":{"type":"judul","text":{"en":"Extra quota","id":"Kuota tambahan","ko":"추가 할당량","ja":"追加の上限数","ar":"الحصة الإضافية"}},
 "harga/kuota.paragraf-1":{"type":"paragraf","text":{"en":"The price of one item for the whole pack. A pack adds to your free items, is bought once, and starts at 50 items.","id":"Harga satu barang untuk seluruh masa paket. Paket menambah kuota gratis Anda, dibeli sekali, dan mulai dari 50 barang.","ko":"팩 전체 기간에 대한 물품 1개의 가격입니다. 팩은 무료 물품에 더해지고, 한 번만 구매하며, 물품 50개부터 시작합니다.","ja":"パックの全期間に対する、物品1件の価格です。パックは無料の物品に加算され、購入は1回で、物品50件から始まります。","ar":"سعر العنصر الواحد عن مدة الباقة كلها. تُضاف الباقة إلى عناصرك المجانية، وتُشترى مرة واحدة، وتبدأ من 50 عنصرًا."}},
 "harga/kuota.teks-1":{"type":"teks","text":{"en":"Number of items","id":"Jumlah barang","ko":"물품 수","ja":"物品の数","ar":"عدد العناصر"}},
@@ -2114,7 +2116,7 @@
 "harga/pilot.paragraf-1":{"type":"paragraf","text":{"en":"Fill in five fields. The ABHITEK team answers to arrange the delivery, a quote for your number of items, or a visit if you want our technician to fit the chips.","id":"Isi lima kolom ini. Tim ABHITEK membalas untuk mengatur pengiriman, penawaran sesuai jumlah barang Anda, atau kunjungan kalau Anda ingin teknisi kami yang memasang chip.","ko":"5개 항목을 입력하세요. ABHITEK 팀이 회신해 배송, 물품 수에 맞는 견적, 또는 저희 기술자의 칩 부착을 원하는 경우 방문을 조율합니다.","ja":"5つの項目に入力してください。ABHITEK チームが返信し、配送、物品の数に応じた見積もり、または当社の技術者によるチップの取り付けを希望する場合の訪問を手配します。","ar":"املأ خمسة حقول. يرد عليك فريق ABHITEK لترتيب التوصيل، أو عرض سعر لعدد عناصرك، أو زيارة إذا أردت أن يركّب فنيّنا الشرائح."}},
 "harga/pilot.gambar-1":{"type":"gambar","src":"/assets/produk/pkt-pilot-50.webp","width":1200,"height":900},
 "harga/pilot.teks-1":{"type":"teks","text":{"en":"Pilot Pack","id":"Paket Pilot","ko":"파일럿 팩","ja":"パイロットパック","ar":"باقة التجربة الأولية"}},
-"harga/pilot.teks-2":{"type":"teks","text":{"en":"80 chips, epoxy glue and fitting, tools registered, Premium Organisation for 6 months","id":"80 chip, lem epoxy dan pemasangan, registrasi alat, Premium Organisasi 6 bulan","ko":"칩 80개, 에폭시 접착제와 부착 작업, 장비 등록, 조직 프리미엄 6개월","ja":"チップ80個、エポキシ接着剤と取り付け作業、用具の登録、組織向けプレミアム 6か月","ar":"80 شريحة، لاصق إيبوكسي مع التركيب، تسجيل الأدوات، باقة المؤسسة المميزة لمدة 6 أشهر"}},
+"harga/pilot.teks-2":{"type":"teks","text":{"en":"80 chips, epoxy glue and fitting, tools registered, Premium Organisation for 6 months (up to 300 items)","id":"80 chip, lem epoxy dan pemasangan, registrasi alat, Premium Organisasi 6 bulan (sampai 300 barang)","ko":"칩 80개, 에폭시 접착제와 부착 작업, 장비 등록, 조직 프리미엄 6개월(장비 300개까지)","ja":"チップ80個、エポキシ接着剤と取り付け作業、用具の登録、組織向けプレミアム 6か月（品目300点まで）","ar":"80 شريحة، لاصق إيبوكسي مع التركيب، تسجيل الأدوات، باقة المؤسسة المميزة لمدة 6 أشهر (حتى 300 عنصر)"}},
 "harga/pilot.paragraf-2":{"type":"paragraf","text":{"en":"How your data is kept","id":"Cara data Anda dijaga","ko":"데이터 보관 방식","ja":"データの保管方法","ar":"كيف تُحفظ بياناتك"}},
 "harga/pilot.teks-3":{"type":"teks","text":{"en":"The ABHITEK platform admin sees account data and your chip orders only, not your items, inspections or reports.","id":"Admin platform ABHITEK hanya melihat data akun dan pesanan chip Anda, bukan barang, inspeksi, atau laporan Anda.","ko":"ABHITEK 플랫폼 관리자는 계정 데이터와 칩 주문만 보며, 물품, 점검, 보고서는 보지 않습니다.","ja":"ABHITEK のプラットフォーム管理者が見るのは、アカウントのデータとチップの注文だけです。物品、点検、レポートは見ません。","ar":"يرى مسؤول منصة ABHITEK بيانات الحساب وطلبات الشرائح الخاصة بك فقط، ولا يرى عناصرك أو فحوصاتك أو تقاريرك."}},
 "harga/pilot.teks-4":{"type":"teks","text":{"en":"Every change is recorded and kept at least 5 years. A silent edit is detected.","id":"Setiap perubahan tercatat dan disimpan minimal 5 tahun. Perubahan diam-diam terdeteksi.","ko":"모든 변경은 기록되어 최소 5년간 보관됩니다. 몰래 한 수정은 감지됩니다.","ja":"すべての変更は記録され、5年以上保管されます。ひそかな書き換えは検知されます。","ar":"يُسجَّل كل تغيير ويُحفظ 5 سنوات على الأقل. ويُكتشف أي تعديل خفي."}},

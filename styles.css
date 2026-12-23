@@ -246,6 +246,8 @@ section { padding-block: clamp(72px, 8.5vw, 120px); }
 .pack li { display: flex; gap: 10px; align-items: center; }
 .pack li b { font-weight: 700; }
 .pack .plus { color: var(--gold); font-weight: 700; }
+.pack .plus { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 2px; }
+.pack .plus small { grid-column: 2; color: var(--grey); font-size: 0.76em; font-weight: 400; }
 .pack .plus svg { flex: none; box-sizing: content-box; padding: 4px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); stroke-width: 3; }
 .price b, .price { font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .gear { --g: 24px; display: flex; gap: var(--g); padding: clamp(20px, 3vw, 36px) 6px 10px; margin-inline: -6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 6px; scrollbar-width: none; }
