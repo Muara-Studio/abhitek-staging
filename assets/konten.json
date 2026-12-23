@@ -1,4 +1,4 @@
-{"hash":"de7facec40d9",
+{"hash":"9791365323c4",
 "pages":[
  {
   "id": "situs",
@@ -1970,7 +1970,7 @@
 "aplikasi/aplikasi.tombol-2":{"type":"tombol","text":{"en":"Inspection schedule","id":"Jadwal inspeksi","ko":"점검 일정","ja":"点検スケジュール","ar":"جدول الفحص"}},
 "aplikasi/aplikasi.gambar-1":{"type":"gambar","src":"/assets/app/tugas/hp-bor-en.webp","alt":{"en":"The record of a drill in the phone app","id":"Rekam sebuah bor di aplikasi ponsel","ko":"휴대폰 앱의 드릴 기록","ja":"スマートフォンアプリでのドリルの記録","ar":"سجل مثقاب في تطبيق الهاتف"},"width":603,"height":1223},
 "aplikasi/aplikasi.teks-1":{"type":"teks","text":{"en":"Real screens of the ABHITEK app with sample data: the item gallery on the desk, and the record of a drill on the phone.","id":"Layar asli aplikasi ABHITEK dengan data contoh: galeri barang di meja kerja, dan rekam sebuah bor di ponsel.","ko":"샘플 데이터가 들어 있는 ABHITEK 앱의 실제 화면입니다. 데스크의 물품 갤러리와 휴대폰의 드릴 기록입니다.","ja":"サンプルデータを入れた ABHITEK アプリの実際の画面です。デスクの物品ギャラリーと、スマートフォンでのドリルの記録です。","ar":"شاشات حقيقية من تطبيق ABHITEK ببيانات نموذجية: معرض العناصر على المكتب، وسجل مثقاب على الهاتف."}},
-"aplikasi/aplikasi.tombol-3":{"type":"tombol","text":{"en":"Open the demo","id":"Buka demo","ko":"데모 열기","ja":"デモを開く","ar":"فتح النسخة التجريبية"},"link":"https://app.abhitek.co/"},
+"aplikasi/aplikasi.tombol-3":{"type":"tombol","text":{"en":"Try it free","id":"Coba gratis","ko":"무료로 써 보기","ja":"無料で試す","ar":"جرّبه مجانًا"},"link":"https://app.abhitek.net/"},
 "aplikasi/ringkasan.teks-1":{"type":"teks","text":{"en":"On the desk","id":"Di meja kerja","ko":"데스크에서","ja":"デスクで","ar":"على المكتب"}},
 "aplikasi/ringkasan.butir-1":{"type":"butir","text":{"en":"Roles","id":"Peran","ko":"역할","ja":"ロール","ar":"الأدوار"}},
 "aplikasi/ringkasan.butir-2":{"type":"butir","text":{"en":"6 roles, from Super Admin to Technician","id":"6 peran, dari Super Admin sampai Teknisi","ko":"최고 관리자부터 기술자까지 6개 역할","ja":"スーパー管理者から技術者まで、6つのロール","ar":"6 أدوار، من المسؤول الأعلى إلى الفني"}},
