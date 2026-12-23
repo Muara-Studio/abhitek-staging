@@ -190,9 +190,9 @@ void main(){
   vec4 c = projectionMatrix * modelViewMatrix * vec4(q, 1.0);
   vec2 a = c.xy / c.w;
   vec4 card = uCard[int(aT.x + 0.5)];
-  // The same round corners as the cards (20 to 24 px).
-  vec2 hp = card.zw * uView * 0.5, o = (aT.yz * 2.0 - 1.0) * hp, cc = abs(o) - hp + 22.0;
-  if (min(cc.x, cc.y) > 0.0 && length(cc) > 22.0) o = sign(o) * (hp - 22.0 + normalize(cc) * 22.0);
+  // The same round corners as the cards (8 px).
+  vec2 hp = card.zw * uView * 0.5, o = (aT.yz * 2.0 - 1.0) * hp, cc = abs(o) - hp + 8.0;
+  if (min(cc.x, cc.y) > 0.0 && length(cc) > 8.0) o = sign(o) * (hp - 8.0 + normalize(cc) * 8.0);
   vec2 b = card.xy + o / uView * 2.0;
   float m = smoothstep(aR.y * 0.4, aR.y * 0.4 + 0.6, uPour);
   vec2 k = mix(a, b, 0.4) + vec2((aR.z - 0.5) * 0.9, 0.1 + 0.35 * aR.x);
@@ -280,7 +280,7 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
   // The boxes of the next section's cards on the screen now, for the flakes to land on.
   const cards = (w, h) => {
     const next = sec.nextElementSibling
-    const all = [...next.querySelectorAll('.audtab, .audlist li')].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.left < w)
+    const all = [...next.querySelectorAll('.audtab, .audpic, .audtext')].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.left < w)
     if (!all.length) all.push(next.getBoundingClientRect())
     U.uCard.value.forEach((v, i) => { const r = all[i % all.length]; v.set((r.left + r.width / 2) / w * 2 - 1, 1 - (r.top + r.height / 2) / h * 2, r.width / w, r.height / h) })
   }

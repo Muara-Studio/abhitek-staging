@@ -87,8 +87,8 @@
     let at = 3
     const btns = $$('.steps button'), says = $$('.lf-b p'), scene = $('#lf-scene'), track = $('#lf-track'), pin = $('#lf-sticky'), rail = $('#lf-steps')
     const objs = scene ? $$('[data-on]', scene) : []
-    // With motion allowed the section is pinned, on a phone too, and the scroll moves through the stages (the pattern of
-    // the "Cara kerja" section on the Providea Loyalty site). With reduced motion a stage is picked by a tap.
+    // With motion allowed the section is pinned, on a phone too, and the scroll moves through the stages. With reduced
+    // motion a stage is picked by a tap.
     const flow = matchMedia('(prefers-reduced-motion: no-preference)')
     const nowName = $('#lf-name'), nowCount = $('#lf-count')
     let holdY = null // a click is scrolling to this position: the scroll must not pick the stages on the way
