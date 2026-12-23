@@ -24,9 +24,13 @@ const tallNow = () => sec.clientWidth / innerHeight < 0.9
 const filmCanvas = sec?.querySelector('.h3-film')
 let F = filmCanvas && film(filmCanvas, tallNow())
 
+// The menu waits outside the screen (html.menu-nanti, set in the head of the home page) until step 03 of 06 (owner, 24 Dec 2026).
+const menu = (on) => document.documentElement.classList.toggle('menu-nanti', !on)
+
 // Without WebGL: frame 1's still under the words, and no scroll story.
 const still = () => {
   sec.classList.remove('h3-live')
+  menu(true)
   ;(F ? F.ready.then(() => { F.draw(0); sec.classList.add('h3-ready') }) : Promise.resolve()).catch(() => {}).finally(ready)
 }
 if (sec && canvas) start().catch(still)
@@ -290,7 +294,8 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
   const lerp3 = (to, k, i, e) => to.lerpVectors(keys[i][k], keys[Math.min(FRAMES - 1, i + 1)][k], e)
   function frame(now) {
     raf = 0
-    const dt = Math.min(0.05, (now - last) / 1000)
+    // The first frame can carry a time from before the start; a negative step would put the story before frame 1.
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000))
     last = now
     read()
     shown = reduce ? Math.round(p * (FRAMES - 1)) / (FRAMES - 1) : shown + (p - shown) * (1 - Math.exp(-dt * (past ? 60 : 7)))
@@ -376,6 +381,7 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
     bars.forEach((b, k) => b.style.setProperty('--f', Math.min(1, Math.max(0, seg - k + 0.5)).toFixed(3)))
     says[0].querySelector('.cta').inert = at !== 0
     sec.dataset.frame = at
+    menu(at >= 2)
 
     if (reduce) canvas.style.opacity = 1 - sm(0, 0.4, out)
     if (glOn > 0) renderer.render(scene, camera)
@@ -388,7 +394,7 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting
     // A jump past the hero must not leave the cards half there.
-    if (!visible) sec.nextElementSibling.style.removeProperty('--lebur')
+    if (!visible) { sec.nextElementSibling.style.removeProperty('--lebur'); menu(true) }
     wake()
   }).observe(sec)
   addEventListener('scroll', wake, { passive: true })

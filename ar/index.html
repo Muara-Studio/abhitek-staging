@@ -39,6 +39,7 @@
 <link rel="preload" href="/assets/hero/film/m/01.webp" as="fetch" crossorigin media="(max-aspect-ratio: 9/10)">
 <script>try{if(!sessionStorage.getItem('abhitek.pemuat')){var h=document.documentElement;h.classList.add('memuat');setTimeout(function(){h.classList.remove('memuat')},8000)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem('abhitek.profil.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(h){h.classList.add('menu-nanti');setTimeout(function(){if(!document.querySelector('.h3-live'))h.classList.remove('menu-nanti')},9000)})(document.documentElement)</script>
 <script src="/konten.js"></script>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -55,12 +56,13 @@
         <summary aria-label="اللغة"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#world"/></svg><span>AR</span><svg width="14" height="14" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></summary>
         <nav><a href="/" hreflang="en" lang="en">English</a><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ar/" hreflang="ar" lang="ar" aria-current="true">العربية</a></nav>
       </details>
-        <a data-kt="situs/tombol.coba" class="btn btn-gold small" href="https://app.abhitek.net/" data-demo target="_blank" rel="noopener"><span data-k="situs/tombol.coba">جرّبه مجانًا</span><span class="arr"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></span></a>
+        <a data-kt="situs/tombol.masuk" class="btn btn-quiet small" href="https://app.abhitek.net/login" data-demo><span data-k="situs/tombol.masuk">تسجيل الدخول</span></a>
+        <a data-kt="situs/tombol.daftar" class="btn btn-gold small" href="https://app.abhitek.net/daftar" data-demo><span data-k="situs/tombol.daftar">إنشاء حساب</span></a>
       </div>
       <details class="menu">
         <summary aria-label="Menu"><i></i><i></i></summary>
         <nav aria-label="الصفحات"><a href="/ar/katalog"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#books"/></svg></span><b data-k="situs/menu.menu-1">الكتالوج</b></a><a href="/ar/aplikasi"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#device-mobile"/></svg></span><b data-k="situs/menu.menu-2">التطبيق</b></a><a href="/ar/harga"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#nfc"/></svg></span><b data-k="situs/menu.menu-3">الأسعار</b></a>
-          <div class="menu-acts"><a data-kt="situs/tombol.coba" class="btn btn-gold " href="https://app.abhitek.net/" data-demo target="_blank" rel="noopener"><span data-k="situs/tombol.coba">جرّبه مجانًا</span><span class="arr"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></span></a></div>
+          <div class="menu-acts"><a data-kt="situs/tombol.daftar" class="btn btn-gold " href="https://app.abhitek.net/daftar" data-demo><span data-k="situs/tombol.daftar">إنشاء حساب</span></a><a data-kt="situs/tombol.masuk" class="btn btn-quiet " href="https://app.abhitek.net/login" data-demo><span data-k="situs/tombol.masuk">تسجيل الدخول</span></a></div>
         </nav>
       </details>
     </div>
@@ -174,10 +176,10 @@
       <p class="lead" data-k="index/langkah.paragraf-1">تُنفَّذ كل خطوة مرة واحدة وتبقى في سجل الأداة.</p>
     </div>
     <ol class="stepgrid reveal">
-      <li><figure><img src="/assets/app/hp-rekam.webp" width="804" height="1630" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-1"></figure><i>1</i><h3 data-k="index/langkah.judul-2">التسجيل</h3><p data-k="index/langkah.paragraf-2">اختر الطراز من الكتالوج، فتُملأ مواصفاته.</p></li>
+      <li><figure><img src="/assets/app/tugas/hp-bor-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-1"></figure><i>1</i><h3 data-k="index/langkah.judul-2">التسجيل</h3><p data-k="index/langkah.paragraf-2">اختر الطراز من الكتالوج، فتُملأ مواصفاته.</p></li>
       <li><figure><img src="/assets/produk/tag-krb-pakai.webp" width="800" height="800" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-2"></figure><i>2</i><h3 data-k="index/langkah.judul-3">قفل الشريحة</h3><p data-k="index/langkah.paragraf-3">شريحة واحدة لأداة واحدة. لمسة واحدة تفتح سجلها.</p></li>
       <li><figure><img src="/assets/produk/stk-lgm-pakai.webp" width="800" height="800" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-3"></figure><i>3</i><h3 data-k="index/langkah.judul-4">التسليم والفحص</h3><p data-k="index/langkah.paragraf-4">يؤكد المستلم. ويملأ المفتش قائمة التحقق على الهاتف.</p></li>
-      <li><figure><img src="/assets/app/hp-beranda.webp" width="804" height="1630" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-4"></figure><i>4</i><h3 data-k="index/langkah.judul-5">عرض التقرير</h3><p data-k="index/langkah.paragraf-5">تظهر الأدوات المتأخرة والتالفة فورًا. تصدير إلى Excel.</p></li>
+      <li><figure><img src="/assets/app/tugas/hp-beranda-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-4"></figure><i>4</i><h3 data-k="index/langkah.judul-5">عرض التقرير</h3><p data-k="index/langkah.paragraf-5">تظهر الأدوات المتأخرة والتالفة فورًا. تصدير إلى Excel.</p></li>
     </ol>
   </div>
 </section>
@@ -255,11 +257,16 @@
 <section data-urut="5" class="extra" data-bag="tugas">
   <div class="wrap">
     <dl class="jobs reveal">
-      <div><dt data-k="index/tugas.butir-1">الموجودات</dt><dd data-k="index/tugas.butir-2">كل أداة برمزها وموقعها وحالتها.</dd></div>
-      <div><dt data-k="index/tugas.butir-3">الهوية</dt><dd data-k="index/tugas.butir-4">شريحة مقفلة لكل أداة. بلا إعادة كتابة الأرقام التسلسلية.</dd></div>
-      <div><dt data-k="index/tugas.butir-5">التسليم</dt><dd data-k="index/tugas.butir-6">مَن صاحب عهدة كل أداة، بتأكيد المستلم.</dd></div>
-      <div><dt data-k="index/tugas.butir-7">الفحص</dt><dd data-k="index/tugas.butir-8">جداول، وقوائم تحقق لكل طراز، ونتائج في السجل.</dd></div>
-      <div><dt data-k="index/tugas.butir-9">التقارير</dt><dd data-k="index/tugas.butir-10">ما المستحق، وما التالف، وكم التكلفة. تصدير إلى Excel.</dd></div>
+      <div data-on><dt><button type="button" aria-expanded="true" aria-controls="tugas-1"><span data-k="index/tugas.butir-1">الموجودات</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-2">كل أداة برمزها وموقعها وحالتها.</dd>
+        <dd class="job-pic" id="tugas-1" data-kx><span class="mock"><span class="dv dv-laptop"><img src="/assets/app/tugas/meja-inventaris-en.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="قائمة الأغراض على حاسوب محمول وهاتف: مولّد وحبل ومثقاب وجلّاخة وحاسوب محمول."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-inventaris-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-2"><span data-k="index/tugas.butir-3">الهوية</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-4">شريحة مقفلة لكل أداة. بلا إعادة كتابة الأرقام التسلسلية.</dd>
+        <dd class="job-pic" id="tugas-2" data-kx><span class="mock"><span class="dv dv-jendela"><img src="/assets/app/tugas/meja-kartu-en.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="بطاقة خوذة رُكّبت شريحتها، في المتصفح وعلى الهاتف."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-identitas-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-3"><span data-k="index/tugas.butir-5">التسليم</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-6">مَن صاحب عهدة كل أداة، بتأكيد المستلم.</dd>
+        <dd class="job-pic" id="tugas-3" data-kx><span class="mock"><span class="dv dv-tablet"><img src="/assets/app/tugas/meja-serah-en.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="قائمة العهد على جهاز لوحي، وتأكيد استلام مثقاب على الهاتف."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-terima-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-4"><span data-k="index/tugas.butir-7">الفحص</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-8">جداول، وقوائم تحقق لكل طراز، ونتائج في السجل.</dd>
+        <dd class="job-pic" id="tugas-4" data-kx><span class="mock"><span class="dv dv-hp"><img src="/assets/app/tugas/hp-beranda-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt="مهام اليوم وقائمة فحص حفّارة على هاتفين."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-inspeksi-en.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-5"><span data-k="index/tugas.butir-9">التقارير</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-10">ما المستحق، وما التالف، وكم التكلفة. تصدير إلى Excel.</dd>
+        <dd class="job-pic" id="tugas-5" data-kx><span class="mock"><span class="dv dv-monitor"><img src="/assets/app/tugas/meja-laporan-en.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="تقرير تشغيل الأغراض على شاشة: نتائج الفحص والأضرار وتكلفة الصيانة."></span></span></dd></div>
     </dl>
   </div>
 </section>

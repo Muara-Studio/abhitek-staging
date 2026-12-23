@@ -183,7 +183,7 @@
       tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)))
       shotImg.style.opacity = '0'
       const next = new Image()
-      next.onload = () => { shotImg.src = next.src; shotImg.alt = b.dataset[lang === 'en' ? 'altEn' : 'alt']; shotImg.style.opacity = '1' }
+      next.onload = () => { shotImg.src = next.src; shotImg.alt = b.dataset.alt; shotImg.style.opacity = '1' }
       next.src = b.dataset.src
     })
   }
@@ -303,7 +303,7 @@
 
   // ---- the demo follows the device: a phone opens the field app, a computer opens the desk dashboard ----
   const onPhone = matchMedia('(max-width: 760px)').matches || (matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 1024px)').matches)
-  if (onPhone) for (const a of document.querySelectorAll('a[data-demo]')) a.href = a.href + 'lapangan/'
+  if (onPhone) for (const a of document.querySelectorAll('a[data-demo]')) a.href = a.href.replace(/^(https:\/\/[^/]+\/)/, '$1lapangan/')
   // An Android phone is offered the Android app itself (owner, 5 Dec 2026); the APK is served beside the app.
   if (/Android/.test(navigator.userAgent)) for (const p of document.querySelectorAll('[data-android]')) p.hidden = false
 
@@ -485,6 +485,41 @@
     zone.addEventListener('pointerleave', () => { aim = null; run() })
     new IntersectionObserver(([x]) => { seen = x.isIntersecting; run() }, { rootMargin: '80px' }).observe(box)
     document.addEventListener('visibilitychange', run)
+  }
+
+  // ---- the five jobs: the screens of a row open under it, on hover with a mouse (no click), at a tap on a touch screen ----
+  const rows = $$('.jobs > div')
+  if (rows.length) {
+    const jobs = $('.jobs'), hover = matchMedia('(hover: hover) and (min-width: 861px)')
+    let wait, over = null, at = ''
+    const show = (row) => { for (const r of rows) { r.toggleAttribute('data-on', r === row); r.querySelector('button').setAttribute('aria-expanded', r === row) } }
+    const start = () => show(hover.matches ? rows[0] : null)
+    start(); hover.addEventListener('change', start)
+    const point = (row) => {
+      if (row.hasAttribute('data-on')) return
+      show(row)
+      // A row below the open one moves up by a picture. Should it end behind the menu, the page follows it.
+      const gap = jobs.getBoundingClientRect().top + row.offsetTop - $('.top .bar').getBoundingClientRect().bottom - 12
+      if (gap < 0) scrollBy({ top: gap, behavior: calm ? 'instant' : 'smooth' })
+    }
+    // Only a mouse that moves opens a row, not a page that scrolls under a mouse at rest. The short wait lets the pointer
+    // cross the other rows on its way.
+    jobs.addEventListener('pointermove', (e) => {
+      const now = `${e.screenX},${e.screenY}`
+      if (!hover.matches || e.pointerType !== 'mouse' || now === at) return
+      at = now
+      const row = rows.find((r) => r.contains(e.target))
+      if (row === over) return
+      over = row; clearTimeout(wait); if (row) wait = setTimeout(point, 90, row)
+    })
+    jobs.addEventListener('pointerleave', () => { over = null; clearTimeout(wait) })
+    for (const r of rows) {
+      r.addEventListener('focusin', () => { if (hover.matches && r.querySelector(':focus-visible')) point(r) })
+      r.addEventListener('click', (e) => { if (!hover.matches && !e.target.closest('.job-pic')) show(r.hasAttribute('data-on') ? null : r) })
+    }
+    // The pictures come in before the list does, so none of them opens empty.
+    const near = new IntersectionObserver(([x]) => { if (x.isIntersecting) { near.disconnect(); for (const i of $$('.jobs img')) i.loading = 'eager' } }, { rootMargin: '600px' })
+    near.observe(jobs)
   }
 
   // ---- quiet arrival of sections ----

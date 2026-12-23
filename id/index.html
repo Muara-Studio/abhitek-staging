@@ -39,6 +39,7 @@
 <link rel="preload" href="/assets/hero/film/m/01.webp" as="fetch" crossorigin media="(max-aspect-ratio: 9/10)">
 <script>try{if(!sessionStorage.getItem('abhitek.pemuat')){var h=document.documentElement;h.classList.add('memuat');setTimeout(function(){h.classList.remove('memuat')},8000)}}catch(e){}</script>
 <script>try{var t=localStorage.getItem('abhitek.profil.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(h){h.classList.add('menu-nanti');setTimeout(function(){if(!document.querySelector('.h3-live'))h.classList.remove('menu-nanti')},9000)})(document.documentElement)</script>
 <script src="/konten.js"></script>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -55,12 +56,13 @@
         <summary aria-label="Bahasa"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#world"/></svg><span>ID</span><svg width="14" height="14" aria-hidden="true"><use href="/assets/icons.svg#chevron-down"/></svg></summary>
         <nav><a href="/" hreflang="en" lang="en">English</a><a href="/id/" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav>
       </details>
-        <a data-kt="situs/tombol.coba" class="btn btn-gold small" href="https://app.abhitek.net/" data-demo target="_blank" rel="noopener"><span data-k="situs/tombol.coba">Coba gratis</span><span class="arr"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></span></a>
+        <a data-kt="situs/tombol.masuk" class="btn btn-quiet small" href="https://app.abhitek.net/login" data-demo><span data-k="situs/tombol.masuk">Masuk</span></a>
+        <a data-kt="situs/tombol.daftar" class="btn btn-gold small" href="https://app.abhitek.net/daftar" data-demo><span data-k="situs/tombol.daftar">Buat akun</span></a>
       </div>
       <details class="menu">
         <summary aria-label="Menu"><i></i><i></i></summary>
         <nav aria-label="Halaman"><a href="/id/katalog"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#books"/></svg></span><b data-k="situs/menu.menu-1">Katalog</b></a><a href="/id/aplikasi"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#device-mobile"/></svg></span><b data-k="situs/menu.menu-2">Aplikasi</b></a><a href="/id/harga"><span class="mi"><svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#nfc"/></svg></span><b data-k="situs/menu.menu-3">Harga</b></a>
-          <div class="menu-acts"><a data-kt="situs/tombol.coba" class="btn btn-gold " href="https://app.abhitek.net/" data-demo target="_blank" rel="noopener"><span data-k="situs/tombol.coba">Coba gratis</span><span class="arr"><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></span></a></div>
+          <div class="menu-acts"><a data-kt="situs/tombol.daftar" class="btn btn-gold " href="https://app.abhitek.net/daftar" data-demo><span data-k="situs/tombol.daftar">Buat akun</span></a><a data-kt="situs/tombol.masuk" class="btn btn-quiet " href="https://app.abhitek.net/login" data-demo><span data-k="situs/tombol.masuk">Masuk</span></a></div>
         </nav>
       </details>
     </div>
@@ -174,10 +176,10 @@
       <p class="lead" data-k="index/langkah.paragraf-1">Setiap langkah dikerjakan sekali, lalu tersimpan di rekam alatnya.</p>
     </div>
     <ol class="stepgrid reveal">
-      <li><figure><img src="/assets/app/hp-rekam.webp" width="804" height="1630" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-1"></figure><i>1</i><h3 data-k="index/langkah.judul-2">Daftarkan</h3><p data-k="index/langkah.paragraf-2">Pilih model dari katalog. Spesifikasinya terisi sendiri.</p></li>
+      <li><figure><img src="/assets/app/tugas/hp-bor-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-1"></figure><i>1</i><h3 data-k="index/langkah.judul-2">Daftarkan</h3><p data-k="index/langkah.paragraf-2">Pilih model dari katalog. Spesifikasinya terisi sendiri.</p></li>
       <li><figure><img src="/assets/produk/tag-krb-pakai.webp" width="800" height="800" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-2"></figure><i>2</i><h3 data-k="index/langkah.judul-3">Kunci chip</h3><p data-k="index/langkah.paragraf-3">Satu chip untuk satu alat. Satu tempelan membuka rekamnya.</p></li>
       <li><figure><img src="/assets/produk/stk-lgm-pakai.webp" width="800" height="800" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-3"></figure><i>3</i><h3 data-k="index/langkah.judul-4">Serahkan dan inspeksi</h3><p data-k="index/langkah.paragraf-4">Penerima mengonfirmasi. Inspektur mengisi checklist di ponsel.</p></li>
-      <li><figure><img src="/assets/app/hp-beranda.webp" width="804" height="1630" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-4"></figure><i>4</i><h3 data-k="index/langkah.judul-5">Lihat laporan</h3><p data-k="index/langkah.paragraf-5">Yang terlambat atau rusak langsung terlihat. Ekspor ke Excel.</p></li>
+      <li><figure><img src="/assets/app/tugas/hp-beranda-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt="" data-kg="index/langkah.gambar-4"></figure><i>4</i><h3 data-k="index/langkah.judul-5">Lihat laporan</h3><p data-k="index/langkah.paragraf-5">Yang terlambat atau rusak langsung terlihat. Ekspor ke Excel.</p></li>
     </ol>
   </div>
 </section>
@@ -255,11 +257,16 @@
 <section data-urut="5" class="extra" data-bag="tugas">
   <div class="wrap">
     <dl class="jobs reveal">
-      <div><dt data-k="index/tugas.butir-1">Inventaris</dt><dd data-k="index/tugas.butir-2">Setiap alat dengan kode, lokasi, dan kondisinya.</dd></div>
-      <div><dt data-k="index/tugas.butir-3">Identitas</dt><dd data-k="index/tugas.butir-4">Satu chip terkunci per alat. Tidak ada nomor seri yang diketik ulang.</dd></div>
-      <div><dt data-k="index/tugas.butir-5">Serah-terima</dt><dd data-k="index/tugas.butir-6">Siapa memegang alat apa, dikonfirmasi penerimanya.</dd></div>
-      <div><dt data-k="index/tugas.butir-7">Inspeksi</dt><dd data-k="index/tugas.butir-8">Jadwal, checklist per model, hasil masuk ke rekam.</dd></div>
-      <div><dt data-k="index/tugas.butir-9">Laporan</dt><dd data-k="index/tugas.butir-10">Yang jatuh tempo, yang rusak, dan biayanya. Ekspor ke Excel.</dd></div>
+      <div data-on><dt><button type="button" aria-expanded="true" aria-controls="tugas-1"><span data-k="index/tugas.butir-1">Inventaris</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-2">Setiap alat dengan kode, lokasi, dan kondisinya.</dd>
+        <dd class="job-pic" id="tugas-1" data-kx><span class="mock"><span class="dv dv-laptop"><img src="/assets/app/tugas/meja-inventaris-id.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Daftar barang di laptop dan di ponsel: genset, tali, bor, gerinda, dan laptop."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-inventaris-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-2"><span data-k="index/tugas.butir-3">Identitas</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-4">Satu chip terkunci per alat. Tidak ada nomor seri yang diketik ulang.</dd>
+        <dd class="job-pic" id="tugas-2" data-kx><span class="mock"><span class="dv dv-jendela"><img src="/assets/app/tugas/meja-kartu-id.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Kartu sebuah helm dengan chip yang sudah terpasang, di browser dan di ponsel."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-identitas-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-3"><span data-k="index/tugas.butir-5">Serah-terima</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-6">Siapa memegang alat apa, dikonfirmasi penerimanya.</dd>
+        <dd class="job-pic" id="tugas-3" data-kx><span class="mock"><span class="dv dv-tablet"><img src="/assets/app/tugas/meja-serah-id.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Daftar penugasan di tablet, dan konfirmasi terima sebuah bor di ponsel."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-terima-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-4"><span data-k="index/tugas.butir-7">Inspeksi</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-8">Jadwal, checklist per model, hasil masuk ke rekam.</dd>
+        <dd class="job-pic" id="tugas-4" data-kx><span class="mock"><span class="dv dv-hp"><img src="/assets/app/tugas/hp-beranda-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt="Tugas hari ini dan checklist sebuah excavator, di dua ponsel."></span><span class="dv dv-hp"><img src="/assets/app/tugas/hp-inspeksi-id.webp" width="603" height="1223" loading="lazy" decoding="async" alt=""></span></span></dd></div>
+      <div><dt><button type="button" aria-expanded="false" aria-controls="tugas-5"><span data-k="index/tugas.butir-9">Laporan</span><svg width="22" height="22" aria-hidden="true"><use href="/assets/icons.svg#plus"/></svg></button></dt><dd data-k="index/tugas.butir-10">Yang jatuh tempo, yang rusak, dan biayanya. Ekspor ke Excel.</dd>
+        <dd class="job-pic" id="tugas-5" data-kx><span class="mock"><span class="dv dv-monitor"><img src="/assets/app/tugas/meja-laporan-id.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Laporan operasional barang di monitor: hasil inspeksi, kerusakan, dan biaya perawatan."></span></span></dd></div>
     </dl>
   </div>
 </section>
