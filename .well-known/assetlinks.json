@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.abhitek.app",
+      "sha256_cert_fingerprints": [
+        "46:F4:43:04:5C:D1:E4:99:CB:FB:69:20:69:31:1A:05:95:5C:DC:89:ED:D5:D3:A1:E5:4B:56:A2:72:2A:C5:30"
+      ]
+    }
+  }
+]
