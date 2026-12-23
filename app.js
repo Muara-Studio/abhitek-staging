@@ -262,33 +262,15 @@
     io.observe(pilot); if (hero) io.observe(hero)
   }
   for (const a of $$('.menu a')) a.addEventListener('click', () => a.closest('details').removeAttribute('open'))
-  // The menu, its dropdowns and the language list close when a click lands outside them, and with Escape. The drawer's
+  // The menu and the language list close when a click lands outside them, and with Escape. The drawer's
   // dimmed backdrop is the details element itself, so a click on it closes the drawer too.
-  for (const d of $$('details.menu, details.langmenu, details.drop')) {
+  for (const d of $$('details.menu, details.langmenu')) {
     document.addEventListener('click', (e) => { if (d.open && (!d.contains(e.target) || e.target === d)) d.removeAttribute('open') })
     d.addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.removeAttribute('open'); d.querySelector('summary').focus() } })
   }
-  // The dropdowns: the right side says what the page under the pointer or the focus holds.
-  for (const d of $$('details.drop')) {
-    const say = $('.drop-say', d)
-    for (const a of $$('li a', d)) for (const ev of ['pointerenter', 'focus']) a.addEventListener(ev, () => {
-      $('b', say).textContent = a.textContent
-      $('p', say).textContent = a.dataset.d
-      $('a', say).href = a.href
-    })
-  }
 
-  // ---- brand rails: a second copy of each list makes the loop seamless; a button, hover or focus pauses them ----
-  const rails = [...document.querySelectorAll('[data-rail]')]
-  for (const rail of rails) {
-    const list = rail.querySelector('.railtrack'), belt = document.createElement('div'), twin = list.cloneNode(true)
-    belt.className = 'belt'; twin.setAttribute('aria-hidden', 'true')
-    for (const img of twin.querySelectorAll('img')) img.alt = ''
-    for (const li of twin.querySelectorAll('li')) li.removeAttribute('tabindex')
-    rail.append(belt); belt.append(list, twin)
-    // A finger has no hover: a tap gives the logo the focus, which turns it to its number.
-    rail.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) { li.tabIndex = li.closest('[aria-hidden]') ? -1 : 0; li.focus({ preventScroll: true }) } })
-  }
+  // ---- brand logos: a finger has no hover, so a tap gives the logo the focus, which turns it to its number ----
+  for (const rail of $$('.rail')) rail.addEventListener('click', (e) => e.target.closest('li')?.focus({ preventScroll: true }))
 
   // ---- rows that are swiped on a phone: the arrow keys scroll them too, so they take the focus while there is more to see ----
   // The shop row (K618) scrolls at every width; the buttons are for a mouse without a sideways wheel.
@@ -312,8 +294,6 @@
       row.scrollBy({ left: Number(b.dataset.geser) * rtl * row.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     })
   }
-  const pauseBtn = document.querySelector('.railpause')
-  if (pauseBtn) pauseBtn.addEventListener('click', () => { const on = pauseBtn.getAttribute('aria-pressed') !== 'true'; pauseBtn.setAttribute('aria-pressed', String(on)); for (const r of rails) r.dataset.paused = String(on) })
 
   // ---- two audiences: one banner is chosen, its panel shows ----
   const audTabs = [...document.querySelectorAll('.audtab')]

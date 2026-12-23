@@ -512,15 +512,10 @@ section:has(+ .extra) { padding-bottom: 16px; }
 
 /* ---------- Brand rail (20 Nov): a slow carousel of the makers' logos on white tiles ---------- */
 .railhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; }
-.railpause { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; }
-.railpause[aria-pressed='false'] svg:last-child, .railpause[aria-pressed='true'] svg:first-child { display: none; }
-/* Two copies of the list sit side by side and slide half their width, so the loop has no seam. The edges fade out. */
-.rail { margin: 12px 0 14px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.rail .belt { display: flex; width: max-content; animation: rail 52s linear infinite; }
-.rail:hover .belt, .rail:focus-within .belt, .rail[data-paused='true'] .belt { animation-play-state: paused; }
-@keyframes rail { to { transform: translateX(-50%); } }
-.railtrack { list-style: none; margin: 0; padding: 0 6px; display: flex; gap: 12px; }
-.railtrack li { position: relative; display: grid; width: 196px; height: 112px; border-radius: 8px; overflow: hidden; cursor: default; outline-offset: -2px; }
+/* The logos stand still in a grid, each one whole (owner, 23 Dec 2026). */
+.rail { margin: 12px 0 14px; }
+.railtrack { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.railtrack li { position: relative; display: grid; height: 112px; border-radius: 8px; overflow: hidden; cursor: default; outline-offset: -2px; }
 .railtrack li > * { grid-area: 1 / 1; }
 /* The count cell waits below the tile and rises over the logo on hover, focus or tap; the logo steps back. */
 .railtrack .cell { display: grid; align-content: center; justify-items: center; gap: 1px; padding: 10px; background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); border-radius: 8px; text-align: center; transform: translateY(101%); transition: transform 320ms var(--ease); }
@@ -783,8 +778,6 @@ h2 { font-size: clamp(26px, 2.9vw, 38px); }
   .brandgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 960px) {
-  .nav { display: none; }
-  .menu { display: block; margin-inline-start: auto; }
   .steps { display: flex; flex-wrap: wrap; gap: 8px; }
   .steps button { background: var(--strip); border-radius: 8px; padding: 0 16px 0 8px; font-size: 14px; min-height: 46px; }
   .brandgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -826,7 +819,12 @@ h2 { font-size: clamp(26px, 2.9vw, 38px); }
   .hsearch .btn { width: 100%; }
   .finder .bar { grid-template-columns: minmax(0, 1fr); }
   .linkrow { flex-direction: column; align-items: start; }
-  .railtrack li { width: 164px; height: 100px; }
+  .railtrack { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .railtrack li { height: 84px; }
+  .railtrack .logo { padding: 10px 12px; }
+  .railtrack .cell { padding: 6px; }
+  .railtrack .cell b { font-size: 20px; }
+  .railtrack .cell small { display: none; }
   .herobox { padding-top: 31vw; }
   .herobox .hphone { width: 36%; bottom: -8%; }
   .pagebox { grid-template-columns: minmax(0, 1fr); }
@@ -867,11 +865,6 @@ h2 { font-size: clamp(26px, 2.9vw, 38px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* No motion: the list becomes a row the visitor scrolls by hand, and its second copy is hidden. */
-  .rail { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .rail .belt { animation: none; }
-  .rail .belt > [aria-hidden] { display: none; }
-  .railpause { display: none; }
   .tap::after, .uid.shake { animation: none; }
   .hphone, .hs-idle, .hs-rec { transition: opacity 200ms ease; }
   .js .reveal { transform: none; transition: opacity 200ms ease; }
@@ -952,6 +945,8 @@ footer .wrap { display: block; }
 .foot-h { margin-bottom: 4px; color: var(--ink); font-weight: 600; }
 .foot nav a { color: var(--grey); }
 .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(36px, 4.4vw, 60px); padding-top: 20px; border-top: 1px solid var(--hair); color: var(--quiet); font-size: 13px; }
+.foot-base { align-items: center; }
+.foot-base .theme { background: var(--panel); color: var(--ink); }
 .foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Closing band: three lights that app.js moves. The lead light (--mx/--my) follows the pointer on a spring and
@@ -1073,7 +1068,6 @@ footer .wrap { display: block; }
 @media (max-height: 700px) and (min-width: 961px) { .lf-side .lead { display: none; } }
 .nav a { white-space: nowrap; }
 /* Five menu items with the longer last one fit from 1080 px; below that the menu button takes over. */
-@media (max-width: 1080px) { .nav { display: none; } .menu { display: block; margin-inline-start: auto; } }
 @media (max-width: 960px) {
   /* The phone stands taller than the helmet: the box keeps room for its top. */
   .herobox { padding-top: clamp(92px, 25vw, 150px); }
@@ -1149,7 +1143,6 @@ footer .wrap { display: block; }
 .menu nav a { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 62px; padding: 8px 14px 8px 8px; }
 .menu nav a .mi { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: rgb(255 255 255 / 0.08); }
 .menu nav a b { display: block; font-size: 15px; font-weight: 600; }
-.menu nav a small { display: block; color: rgb(244 244 242 / 0.64); font-size: 13px; line-height: 1.35; }
 .menu nav a[aria-current] { background: rgb(255 255 255 / 0.07); }
 .menu nav a[aria-current] .mi { background: var(--gold); color: var(--gold-ink); }
 
@@ -1246,7 +1239,7 @@ footer .wrap { display: block; }
 .foot { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 0.7fr)); gap: 36px clamp(20px, 3vw, 48px); }
 
 /* Right to left (Arabic): text and layout follow the page direction; the drawn scenes keep their own geometry. */
-[dir='rtl'] .stage, [dir='rtl'] .lf-scene, [dir='rtl'] .iphone, [dir='rtl'] .rail { direction: ltr; }
+[dir='rtl'] .stage, [dir='rtl'] .lf-scene, [dir='rtl'] .iphone { direction: ltr; }
 [dir='rtl'] .hs-rec, [dir='rtl'] .lf-obj, [dir='rtl'] .sheet { direction: rtl; }
 [dir='rtl'] .btn .arr svg, [dir='rtl'] .link > svg, [dir='rtl'] .sticky .go svg, [dir='rtl'] .typetile .tt svg { transform: scaleX(-1); }
 [dir='rtl'] body { letter-spacing: 0; }
@@ -1360,34 +1353,19 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; }
 /* Header: one floating bar on the grid of the page, square-ish corners, dark glass in both themes. The glass sits on a
    pseudo-element: a backdrop-filter on the bar itself would trap the phone drawer (position: fixed) inside it. */
 .top { inset: clamp(14px, 3.2vh, 46px) 0 auto; }
-.top .bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; min-height: 74px; padding: 14px 14px 14px 20px; border-radius: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: #F2F1EE; }
+.top .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 24px; min-height: 74px; padding: 14px 20px; border-radius: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; color: #F2F1EE; }
 .top .bar::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgb(34 34 38 / 0.6); -webkit-backdrop-filter: blur(30px) saturate(140%); backdrop-filter: blur(30px) saturate(140%); }
 [data-theme='light'] .top .bar::before { background: rgb(18 18 20 / 0.62); }
 .brand { font-weight: 700; letter-spacing: 0.02em; }
-.nav { display: flex; align-items: center; gap: 4px 22px; margin: 0; }
-.nav > a, .drop > summary { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0; border-radius: 0; background: none; color: #F2F1EE; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; list-style: none; cursor: pointer; transition: color 300ms ease; }
+.nav { display: flex; align-items: center; gap: 4px 32px; margin: 0; }
+.nav > a { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0; border-radius: 0; background: none; color: #F2F1EE; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-decoration: none; list-style: none; cursor: pointer; transition: color 300ms ease; }
 .nav > a:hover, .nav > a[aria-current] { background: none; color: var(--gold); }
-.drop > summary::-webkit-details-marker { display: none; }
-.drop > summary svg { opacity: 0.8; transition: transform 300ms ease; }
-.drop[open] > summary svg { transform: rotate(180deg); }
 /* The active item: a small square that grows under the label. */
-.nav > a::after, .drop > summary::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; background: var(--gold); transform: translate(-50%, 0) scale(0); transition: transform 1s cubic-bezier(0.075, 0.82, 0.165, 1); }
-.drop > summary::after { left: calc(50% - 10px); }
-.nav > a:hover::after, .nav > a[aria-current]::after, .drop > summary:hover::after, .drop[open] > summary::after, .drop[data-here] > summary::after { transform: translate(-50%, 3.5px) scale(1); }
-.drop > summary:hover, .drop[open] > summary, .drop[data-here] > summary { color: var(--gold); }
-/* The dropdown: as wide as the bar, a list on the left, what the page holds on the right. */
-.drop-panel { position: absolute; inset-inline: 0; top: calc(100% + 8px); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px 48px; min-height: 300px; padding: 22px; border-radius: 8px; background: #2B2B2E; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); animation: drop-in 250ms cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes drop-in { from { clip-path: inset(0 0 100% 0 round 8px); } to { clip-path: inset(0 0 0 0 round 8px); } }
-.drop-panel ul { display: grid; align-content: start; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.nav .drop-panel li a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 4px; background: none; color: #F2F1EE; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
-.nav .drop-panel li a svg { opacity: 0.6; }
-.nav .drop-panel li a:hover, .nav .drop-panel li a:focus-visible, .nav .drop-panel li a[aria-current] { background: rgb(0 0 0 / 0.22); }
-.drop-say { display: grid; align-content: start; gap: 12px; padding-top: 10px; }
-.drop-say b { font-family: var(--head); font-size: 20px; font-weight: 600; }
-.drop-say p { max-width: 46ch; color: rgb(242 241 238 / 0.72); font-size: 15px; }
-.nav .drop-say .link { padding: 0; color: var(--gold); font-size: 14px; }
+.nav > a::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; background: var(--gold); transform: translate(-50%, 0) scale(0); transition: transform 1s cubic-bezier(0.075, 0.82, 0.165, 1); }
+.nav > a:hover::after, .nav > a[aria-current]::after { transform: translate(-50%, 3.5px) scale(1); }
 /* The right side: language, theme, then two buttons. */
-.acts { display: flex; align-items: center; gap: 6px; }
+.top .brand { justify-self: start; }
+.acts { display: flex; align-items: center; justify-self: end; gap: 6px; }
 .theme, .langmenu summary { width: auto; min-width: 42px; height: 42px; min-height: 42px; padding: 0 10px; border-radius: 8px; background: rgb(255 255 255 / 0.1); color: #F2F1EE; }
 .langmenu summary { gap: 4px; font-size: 12px; letter-spacing: 0.08em; }
 .langmenu summary > svg:first-child { display: none; }
@@ -1424,11 +1402,11 @@ h1, h2 { font-weight: 600; letter-spacing: -0.035em; }
 @keyframes drawer-in { from { transform: translateX(100%); } }
 .menu nav a { min-height: 54px; border-radius: 8px; }
 .menu nav a .mi { border-radius: 8px; }
-.menu .mh { margin: 14px 12px 4px; color: rgb(242 241 238 / 0.55); font-size: 13px; font-weight: 600; }
-.menu nav a.ms { display: flex; min-height: 44px; padding: 0 12px; color: #F2F1EE; font-size: 15px; font-weight: 500; }
 .menu-acts { display: grid; gap: 8px; margin-top: auto; padding-top: 18px; }
-.menu-acts .btn { width: 100%; min-height: 48px; }
-@media (max-width: 1180px) {
+.top .menu-acts .btn { display: inline-flex; justify-content: center; width: 100%; min-height: 54px; padding: 0 22px; color: #0B0B0C; font-size: 12px; }
+.top .menu-acts .btn > span:first-child { max-width: none; }
+@media (min-width: 641px) { .menu-acts { display: none; } }
+@media (max-width: 860px) {
   .nav { display: none; }
   .menu { display: block; }
   .top .bar { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; min-height: 64px; padding: 10px 10px 10px 16px; }
@@ -1458,6 +1436,9 @@ html.memuat .pemuat { display: block; position: fixed; inset: 0; z-index: 100; b
 .h3-out .h3-stage { pointer-events: none; }
 .hero3d.h3-live::after { display: none; }
 .hero3d.h3-live + section { position: relative; margin-top: min(-100svh, -560px); background: var(--bg); }
+/* On a tall screen the section after that one shares the last screen too. The hero's own ground is painted over it
+   unless it is positioned as well, and has a ground of its own. */
+:where(.hero3d.h3-live ~ section) { position: relative; background-color: var(--bg); }
 .hero3d.h3-live + section::before { content: ''; position: absolute; inset: auto 0 100%; height: 46svh; pointer-events: none; background: linear-gradient(0deg, var(--bg), transparent); }
 .hero3d.h3-live + section > .wrap { padding-top: clamp(104px, 11vw, 132px); opacity: var(--lebur, 1); }
 .h3-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
@@ -1509,7 +1490,7 @@ div.h3-say h1 { max-width: 15ch; }
 @media (prefers-reduced-motion: reduce) {
   .pemuat { transition: opacity 300ms ease; }
   .pemuat.keluar { transform: none; opacity: 0; }
-  .btn::before, .btn > span:first-child::after, .menu nav, .drop-panel { transition: none; animation: none; }
+  .btn::before, .btn > span:first-child::after, .menu nav { transition: none; animation: none; }
 }
 
 /* ---------- Round 14 (23 Dec 2026): the page under the hero ----------
@@ -1537,9 +1518,8 @@ h1, h2, h3, .h3-say, .home .stepgrid i, .home .jobs dt { font-feature-settings: 
 .home .audpanel { margin: 0; padding: 0; border-radius: 0; background: none; }
 .audbox { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border-radius: 0 0 8px 8px; background: var(--panel); }
 .audpic { position: relative; min-height: 100%; margin: 0; background: #D9D7CE; }
-.audpic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 .audkit { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
-.audkit > img { position: static; min-height: 0; padding: clamp(16px, 2.4vw, 36px); object-fit: contain; mix-blend-mode: multiply; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.22); }
+.audkit > img { width: 100%; height: 100%; min-height: 0; padding: clamp(16px, 2.4vw, 36px); object-fit: contain; mix-blend-mode: multiply; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.22); }
 .audtext { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: clamp(10px, 1.2vw, 18px) clamp(18px, 3.2vw, 48px) clamp(20px, 2.4vw, 32px); }
 .home .audlist { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .home .audlist li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-content: center; min-height: 124px; padding: 22px 0; border-radius: 0; background: none; font-size: 16px; }
@@ -1554,10 +1534,10 @@ h1, h2, h3, .h3-say, .home .stepgrid i, .home .jobs dt { font-feature-settings: 
 
 /* Brand marks: one hairline strip in one tone, not a row of white tiles. Turning the picture to its negative and
    screening it keeps the mark and drops its white ground. */
-.home .railtrack { gap: 0; padding: 0; }
-.home .rail { margin-block: 14px 0; border-block: 1px solid var(--hair); }
-.home .rail .belt { background: var(--bg); }
-.home .railtrack li { width: 200px; height: 112px; border-radius: 0; border-inline-end: 1px solid var(--hair); }
+.home .railtrack { gap: 1px; padding: 1px; background: var(--edge); }
+.home .railtrack li { border-radius: 0; }
+.home .railtrack .logo { padding: 14px; }
+.home .railtrack .logo.text { font-size: clamp(13px, 1.4vw, 17px); }
 .home .railtrack .logo, .home .railtrack .logo.on-dark { border-radius: 0; background: var(--bg); color: var(--ink); }
 .home .railtrack .logo img { filter: grayscale(1) invert(1) contrast(1.35); mix-blend-mode: screen; opacity: 0.86; }
 .home .railtrack .logo.on-dark img { filter: grayscale(1); mix-blend-mode: normal; }
@@ -1598,10 +1578,12 @@ h1, h2, h3, .h3-say, .home .stepgrid i, .home .jobs dt { font-feature-settings: 
 .home .stepgrid { --sp: 0px; gap: clamp(16px, 1.8vw, 24px); }
 .home .stepgrid li { grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 0; border-radius: 0; background: none; align-items: baseline; }
 .home .stepgrid li::after { display: none; }
-.home .stepgrid figure { grid-column: 1 / -1; aspect-ratio: 4 / 3.4; margin: 0 0 12px; overflow: hidden; border-radius: 8px; background: var(--panel); }
+.home .stepgrid figure { grid-column: 1 / -1; aspect-ratio: 1; margin: 0 0 12px; overflow: hidden; border-radius: 8px; background: var(--panel); }
 .home .stepgrid figure img { width: 100%; height: 100%; object-fit: cover; }
-.home .stepgrid figure:has(img[src*='/app/']) { padding: clamp(18px, 2vw, 28px) 0 0 clamp(18px, 2vw, 28px); background: var(--gold); }
-.home .stepgrid figure img[src*='/app/'] { border-radius: 6px 0 0; object-position: 0 0; }
+/* A screen of the app is shown whole, on the yellow. */
+.home .stepgrid figure:has(img[src*='/app/']) { display: grid; place-items: center; padding: clamp(14px, 1.4vw, 20px); background: var(--gold); }
+.home .stepgrid figure img[src*='/app/'] { width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; border-radius: 8px; box-shadow: 0 14px 30px rgb(0 0 0 / 0.28); }
+.home .stepgrid figure img[src*='/hp-'] { height: 100%; border-radius: 14px; box-shadow: 0 0 0 4px #0B0B0C, 0 14px 30px rgb(0 0 0 / 0.28); }
 .home .stepgrid i, .home .stepgrid li:first-child i { display: block; width: auto; height: auto; margin: 0; border-radius: 0; background: none; color: var(--gold); font-family: var(--head); font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; }
 [data-theme='light'] .home .stepgrid i, [data-theme='light'] .home .stepgrid li:first-child i { color: var(--quiet); }
 .home .stepgrid h3 { font-size: clamp(19px, 1.7vw, 23px); letter-spacing: -0.025em; }
@@ -1612,6 +1594,17 @@ h1, h2, h3, .h3-say, .home .stepgrid i, .home .jobs dt { font-feature-settings: 
 .home .jobs > div, .home .jobs > div:first-child { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 6px 32px; padding: clamp(18px, 2vw, 28px) 0; border-top: 1px solid var(--hair); }
 .home .jobs dt { margin: 0; font-family: var(--head); font-size: clamp(22px, 2.5vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
 .home .jobs dd { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; }
+
+/* Instagram: four places for posts; one without a post shows the mark. */
+.igme { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+@media (min-width: 961px) {
+  .ig .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 3vw, 48px); }
+  .home .ig .head { display: flex; flex-direction: column; align-items: start; justify-content: space-between; gap: 24px; margin: 0; }
+}
+.iggrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); margin: 0; padding: 0; list-style: none; }
+.iggrid li { aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: var(--panel); }
+.iggrid a, .iggrid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.iggrid .igkosong { background: url(assets/logo.svg) center / clamp(36px, 3.6vw, 52px) no-repeat var(--panel); }
 
 /* 6. The closing band is a solid ABHITEK yellow; the light that follows the pointer is a brighter yellow on it. */
 .bandbox { align-items: end; padding: clamp(28px, 5vw, 72px) clamp(22px, 5vw, 72px); color: #0B0B0C; background:
@@ -1669,7 +1662,7 @@ h1, h2, h3, .h3-say, .home .stepgrid i, .home .jobs dt { font-feature-settings: 
   .home .audlist { gap: 8px; }
   .home .audlist li, .home .audlist li + li { column-gap: 12px; grid-template-columns: 28px minmax(0, 1fr); align-content: start; min-height: 0; padding: 18px; border: 0; border-radius: 8px; background: var(--surface-2); font-size: 15px; }
   .audkit { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); aspect-ratio: 16 / 11; }
-  .home .typegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .typegrid, .iggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home .typetile .mpic { aspect-ratio: 1 / 0.86; }
   .home .stepgrid li { column-gap: 10px; }
   .home .jobs > div, .home .jobs > div:first-child { grid-template-columns: minmax(0, 1fr); }

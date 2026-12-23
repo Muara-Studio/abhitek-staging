@@ -268,7 +268,7 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
   canvas.style.transition = 'none'
 
   const track = sec.querySelector('.h3-track')
-  let p = 0, shown = 0, x = 0, out = 0, last = performance.now(), visible = true, raf = 0, first = true
+  let p = 0, shown = 0, x = 0, out = 0, last = performance.now(), visible = true, raf = 0, first = true, past = false
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
   if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; wake() }, { passive: true })
   const read = () => {
@@ -276,6 +276,7 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
     const tail = TAIL * innerHeight, story = Math.max(1, r.height - innerHeight - tail)
     p = Math.min(1, Math.max(0, -r.top / story))
     x = Math.min(1, Math.max(0, (-r.top - story) / tail))
+    past = r.bottom < innerHeight - 2
   }
   // The boxes of the next section's cards on the screen now, for the flakes to land on.
   const cards = (w, h) => {
@@ -292,8 +293,8 @@ void main(){ if (vD > uDraw) discard; float q = fract(vD * 1.4 - uTime * 0.22 + 
     const dt = Math.min(0.05, (now - last) / 1000)
     last = now
     read()
-    shown = reduce ? Math.round(p * (FRAMES - 1)) / (FRAMES - 1) : shown + (p - shown) * (1 - Math.exp(-dt * 7))
-    out = reduce ? x : out + (x - out) * (1 - Math.exp(-dt * 9))
+    shown = reduce ? Math.round(p * (FRAMES - 1)) / (FRAMES - 1) : shown + (p - shown) * (1 - Math.exp(-dt * (past ? 60 : 7)))
+    out = reduce ? x : out + (x - out) * (1 - Math.exp(-dt * (past ? 60 : 9)))
     const seg = shown * (FRAMES - 1), i = Math.min(FRAMES - 2, Math.floor(seg)), e = i === 4 ? sm(0.26, 0.94, seg - i) : sm(0.12, 0.88, seg - i)
     U.uTime.value += reduce ? 0 : dt
     mouse.x += (mouse.tx - mouse.x) * 0.06
