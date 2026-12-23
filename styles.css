@@ -233,11 +233,20 @@ section { padding-block: clamp(72px, 8.5vw, 120px); }
 .brandline + .note { margin-top: 10px; }
 
 /* ---------- Chips (white): the products stand on the page, no tiles ---------- */
-.pack { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(20px, 4vw, 56px); align-items: center; padding: clamp(8px, 2vw, 24px) 0 clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--hair); }
-/* The ground of the photo goes on to the edges of the column, so the box stays whole and the corners are the tile's. */
-.pack img { width: 100%; max-height: 480px; object-fit: contain; border-radius: 8px; background: #FDFDFD; }
-.pack .t { display: grid; gap: 18px; justify-items: start; }
-.pack h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; }
+/* The Pilot Pack (owner's own card, 23 Dec 2026): black with a yellow line in both themes, the price large on the left,
+   what is in the box on the right. */
+.pack { --ink: #F2F1EE; --grey: rgb(255 255 255 / 0.66); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 56px); align-items: center;
+  margin-top: 28px; padding: clamp(24px, 3.6vw, 48px); border: 2px solid var(--gold); border-radius: 20px; background: #161618; color: var(--ink); }
+.pack .t { display: grid; gap: 14px; justify-items: start; min-width: 0; }
+.pack h3 { color: var(--gold); font-size: clamp(15px, 1.5vw, 19px); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.pack .price b { color: var(--gold); font-family: var(--head); font-size: clamp(42px, 8vw, 116px); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
+.pack .ppn { color: var(--grey); font-size: clamp(14px, 1.4vw, 17px); }
+.pack .btn { margin-top: 10px; }
+.pack ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: clamp(16px, 1.65vw, 21px); line-height: 1.35; }
+.pack li { display: flex; gap: 10px; align-items: center; }
+.pack li b { font-weight: 700; }
+.pack .plus { color: var(--gold); font-weight: 700; }
+.pack .plus svg { flex: none; box-sizing: content-box; padding: 4px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); stroke-width: 3; }
 .price b, .price { font-size: clamp(26px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .gear { --g: 24px; display: flex; gap: var(--g); padding: clamp(20px, 3vw, 36px) 6px 10px; margin-inline: -6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 6px; scrollbar-width: none; }
 /* The shop row (K618): about 4.4 cards on a desk, 3.3 on a tablet, 1.6 on a phone, so the next card always shows. */
@@ -286,7 +295,7 @@ section { padding-block: clamp(72px, 8.5vw, 120px); }
 /* ---------- Pilot request (white) ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .recap { margin-top: 28px; display: flex; align-items: center; gap: 18px; padding: 14px; border-radius: 8px; background: var(--strip); }
-.recap img { width: 112px; height: 112px; object-fit: cover; border-radius: 8px; background: #fff; }
+.recap img { width: 136px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #fff; }
 .recap div { display: grid; gap: 2px; }
 .recap b { font-size: 17px; }
 .recap span { color: var(--grey); font-size: 14px; }
@@ -504,7 +513,6 @@ section:has(+ .extra) { padding-bottom: 16px; }
 .aside-cut { width: clamp(220px, 30vw, 400px); height: auto; margin-bottom: calc(clamp(22px, 3.4vw, 48px) * -1.6); filter: drop-shadow(0 24px 34px rgb(0 0 0 / 0.4)); }
 .aside-kit { width: clamp(180px, 22vw, 290px); height: auto; border-radius: 8px; margin-bottom: calc(clamp(22px, 3.4vw, 48px) * -1.4); }
 [data-theme='light'] .paper { background: var(--tintbg); }
-.pack .note { color: var(--grey); }
 .extra .head { margin-top: clamp(48px, 6vw, 72px); }
 .art-chip img { transform: scale(1.9); transform-origin: 27% 35%; }
 .card:not(.big) .art { min-height: 168px; }
@@ -782,7 +790,7 @@ h2 { font-size: clamp(26px, 2.9vw, 38px); }
   .steps button { background: var(--strip); border-radius: 8px; padding: 0 16px 0 8px; font-size: 14px; min-height: 46px; }
   .brandgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .two { grid-template-columns: minmax(0, 1fr); }
-  .hero .grid, .life, .cat, .contact, .head, .auth, .pack { grid-template-columns: minmax(0, 1fr); }
+  .hero .grid, .life, .cat, .contact, .head, .auth { grid-template-columns: minmax(0, 1fr); }
   .cards3 { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .card.big { grid-row: auto; }
   .duel { grid-template-columns: minmax(0, 1fr); }
@@ -1167,6 +1175,7 @@ footer .wrap { display: block; }
 /* "Chip & Harga": the two notes under the products read as one block, and the Pilot Pack stands clear of them. */
 .once + .once { margin-top: 10px; }
 .once + .pack { margin-top: clamp(40px, 5vw, 64px); }
+@media (max-width: 700px) { .pack { grid-template-columns: minmax(0, 1fr); } .pack .price b { font-size: 12.4vw; } .pack ul { padding-top: 22px; border-top: 1px solid var(--hair); } }
 /* Four steps on a phone: the number sits beside its title, so four cards are not four screens. */
 @media (max-width: 640px) {
   .steps4 .head { margin-bottom: 32px; }
@@ -1241,7 +1250,7 @@ footer .wrap { display: block; }
 /* Right to left (Arabic): text and layout follow the page direction; the drawn scenes keep their own geometry. */
 [dir='rtl'] .stage, [dir='rtl'] .lf-scene, [dir='rtl'] .iphone { direction: ltr; }
 [dir='rtl'] .hs-rec, [dir='rtl'] .lf-obj, [dir='rtl'] .sheet { direction: rtl; }
-[dir='rtl'] .btn .arr svg, [dir='rtl'] .link > svg, [dir='rtl'] .sticky .go svg, [dir='rtl'] .typetile .tt svg { transform: scaleX(-1); }
+[dir='rtl'] .btn .arr svg, [dir='rtl'] .btn > svg:has([href$='#arrow-right']), [dir='rtl'] .link > svg, [dir='rtl'] .sticky .go svg, [dir='rtl'] .typetile .tt svg { transform: scaleX(-1); }
 [dir='rtl'] body { letter-spacing: 0; }
 [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] .pagebox h1, [dir='rtl'] .herobox h1 { letter-spacing: 0; line-height: 1.3; }
 

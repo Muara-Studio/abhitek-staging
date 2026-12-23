@@ -363,6 +363,7 @@
       const chip = ([k, id, en]) => `<button class="chipbtn" type="button" data-k="${k}" aria-pressed="${k === kind}">${t(id, en)}</button>`
       chips.innerHTML = (grp === 'o' ? [KINDS[0], ...OFFICE_KINDS] : KINDS).map(chip).join('')
       for (const b of gtabs) b.setAttribute('aria-selected', String(b.dataset.g === grp))
+      for (const x of $$('[data-rail]')) x.hidden = x.dataset.rail !== grp
       if (!rows.length) { count.textContent = t('Memuat katalog...', 'Loading the catalogue...'); return }
       const pool = rows.filter((r) => inGrp(r))
       const words = ejaan(lower(q.value).split(/\s+/).filter(Boolean), pool.map(hay))
